@@ -238,7 +238,6 @@
       z-index: 1;
     }
 
-    /* Subtle readability scrim over upper/mid hero */
     .hero-scrim {
       position: absolute;
       inset: 0;
@@ -251,7 +250,7 @@
       pointer-events: none;
     }
 
-    /* Mindtrip-style seamless dissolve into white page canvas */
+    /* Seamless dissolve into white page canvas */
     .hero-bottom-fade {
       position: absolute;
       left: 0;
@@ -348,9 +347,7 @@
     }
 
     /* ---------------- BREATHING PACER & EDITORIAL ---------------- */
-    .section {
-      padding: 76px 0 96px;
-    }
+    .section { padding: 76px 0 96px; }
 
     .breath-grid {
       display: grid;
@@ -487,9 +484,7 @@
     }
 
     /* ---------------- OCEAN SOUNDSCAPE MIXER ---------------- */
-    .mixer-section {
-      padding: 20px 0 96px;
-    }
+    .mixer-section { padding: 20px 0 96px; }
 
     .mixer-panel {
       background: linear-gradient(155deg, var(--navy-deep) 0%, #0e2438 100%);
@@ -742,29 +737,18 @@
         grid-template-columns: 1fr;
       }
 
-      .mixer-panel {
-        padding: 34px 24px;
-      }
+      .mixer-panel { padding: 34px 24px; }
     }
 
     @media (max-width: 680px) {
       .nav-links,
-      .nav-cta {
-        display: none;
-      }
+      .nav-cta { display: none; }
 
       .pillars,
-      .sliders-grid {
-        grid-template-columns: 1fr;
-      }
+      .sliders-grid { grid-template-columns: 1fr; }
 
-      .yt-strip {
-        padding: 28px 22px;
-      }
-
-      .hero-bottom-fade {
-        height: 170px;
-      }
+      .yt-strip { padding: 28px 22px; }
+      .hero-bottom-fade { height: 170px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -808,14 +792,13 @@
   </header>
 
   <main id="top">
-    <!-- FULL-BLEED EDGE-TO-EDGE HERO (MUTED LOOPING TIMELAPSE + SMOOTH BOTTOM FADE INTO WHITE) -->
+    <!-- FULL-BLEED EDGE-TO-EDGE HERO -->
     <section class="hero">
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
       <iframe
-        class="hero-yt-cover yt-embed-bg"
-        src="https://www.youtube.com/embed/fuwjKMmqtCA?autoplay=1&mute=1&loop=1&playlist=fuwjKMmqtCA&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
-        data-src="https://www.youtube.com/embed/fuwjKMmqtCA?autoplay=1&mute=1&loop=1&playlist=fuwjKMmqtCA&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
+        id="hero-yt-player"
+        class="hero-yt-cover"
         title="Ocean Timelapse"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
@@ -1031,17 +1014,44 @@
     (() => {
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      // Load YouTube Hero background only on HTTP/HTTPS (avoids Error 153 on file://)
+      // YouTube Hero Player (uses standard youtube.com + IFrame API for reliable looping without playlist= quirks)
+      const ytEl = document.getElementById("hero-yt-player");
       const isFileProtocol = window.location.protocol === "file:";
-      document.querySelectorAll(".yt-embed-bg").forEach(iframe => {
-        if (!isFileProtocol) {
-          iframe.src = iframe.dataset.src;
-        } else {
-          iframe.style.display = "none";
-        }
-      });
+      const videoId = "fuwjKMmqtCA";
 
-      // Fallback Sunrise Ocean Canvas (renders beneath Hero video while loading)
+      if (isFileProtocol) {
+        ytEl.style.display = "none";
+      } else {
+        const originParam = encodeURIComponent(window.location.origin);
+        ytEl.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&mute=1&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&origin=${originParam}`;
+
+        window.onYouTubeIframeAPIReady = () => {
+          new YT.Player("hero-yt-player", {
+            events: {
+              onReady: (e) => {
+                e.target.mute();
+                e.target.playVideo();
+              },
+              onStateChange: (e) => {
+                if (e.data === YT.PlayerState.ENDED) {
+                  e.target.seekTo(0);
+                  e.target.playVideo();
+                }
+              },
+              onError: () => {
+                // Hide broken YouTube box gracefully if video restricts embedding
+                ytEl.style.display = "none";
+              }
+            }
+          });
+        };
+
+        const ytScript = document.createElement("script");
+        ytScript.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(ytScript);
+      }
+
+      // Fallback Sunrise Ocean Canvas (renders beneath Hero video or if YouTube blocks embed)
       const canvas = document.getElementById("hero-canvas");
       const ctx = canvas.getContext("2d");
       let w = 0, h = 0, t = 0;
