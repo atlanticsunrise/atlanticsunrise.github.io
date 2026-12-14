@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Atlantic Sunrise — Ocean-Inspired Streaming Soundtracks</title>
-  <meta name="description" content="Atlantic Sunrise streams ocean-inspired ambient music for meditation, relaxation, and calm office background focus." />
+  <title>Atlantic Sunrise — Ocean Relaxation &amp; Ambient Soundscapes</title>
+  <meta name="description" content="Atlantic Sunrise is a calm coastal sanctuary featuring an interactive ocean soundscape mixer, tidal breathing pacer, and ocean-inspired listening on YouTube." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,16 +14,19 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f5f5f3;
-      --ink: #0f1720;
-      --ink-muted: #5e6a77;
-      --border: rgba(15, 23, 32, 0.08);
+      --sand-soft: #f7f4ef;
+      --sand-border: #e6dfd4;
+      --ink: #0f1b26;
+      --ink-muted: #5b6977;
+      --navy-deep: #07131f;
+      --navy-soft: #142d44;
       --gold: #e9a977;
       --coral: #dd7d5b;
+      --seafoam: #87b5ae;
       --serif: "Instrument Serif", Georgia, serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --radius-xl: 28px;
-      --radius-lg: 22px;
+      --radius-lg: 20px;
       --radius-pill: 999px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -40,7 +43,7 @@
       font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -49,21 +52,28 @@
     button { font-family: inherit; border: none; background: none; cursor: pointer; }
 
     .wrap {
-      width: min(1240px, 92vw);
+      width: min(1160px, 90vw);
       margin-inline: auto;
     }
 
-    /* ---------------- LOCAL FILE NOTICE ---------------- */
-    .local-notice {
-      display: none;
-      background: #0f1720;
-      color: #f4efe6;
-      text-align: center;
-      font-size: 0.82rem;
-      padding: 10px 16px;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 14px;
     }
 
-    .local-notice.visible { display: block; }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+    }
 
     /* ---------------- MINIMAL FLOATING NAV ---------------- */
     .topbar {
@@ -71,23 +81,24 @@
       top: 16px;
       left: 0;
       right: 0;
-      z-index: 50;
+      z-index: 60;
       pointer-events: none;
     }
 
     .topbar-inner {
-      width: min(1240px, 92vw);
+      width: min(1160px, 92vw);
       margin-inline: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px 10px 20px;
+      gap: 16px;
+      padding: 9px 12px 9px 20px;
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(15, 23, 32, 0.08);
-      box-shadow: 0 8px 30px rgba(10, 20, 30, 0.06);
+      border: 1px solid rgba(15, 27, 38, 0.08);
+      box-shadow: 0 10px 32px rgba(10, 20, 30, 0.07);
       pointer-events: auto;
     }
 
@@ -113,11 +124,67 @@
 
     .nav-links a:hover { color: var(--ink); }
 
-    .nav-cta {
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .audio-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(15, 27, 38, 0.14);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .audio-pill:hover {
+      background: #ffffff;
+      border-color: var(--coral);
+    }
+
+    .audio-pill.active {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: var(--gold);
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .wave-bars span {
+      width: 2px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .audio-pill.active .wave-bars span {
+      animation: eqPulse 1.1s ease-in-out infinite;
+    }
+    .audio-pill.active .wave-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .audio-pill.active .wave-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
       border-radius: var(--radius-pill);
       background: var(--ink);
       color: #ffffff;
@@ -128,19 +195,16 @@
 
     .nav-cta:hover {
       transform: translateY(-1px);
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
-    /* ---------------- FULL-BLEED 16:9 MINDTRIP HERO ---------------- */
-    .hero-wrap {
-      padding: 14px 14px 0;
-    }
-
+    /* ---------------- FULL-BLEED EDGE-TO-EDGE HERO WITH BOTTOM FADE ---------------- */
     .hero {
       position: relative;
-      height: min(88svh, 820px);
-      min-height: 580px;
-      border-radius: var(--radius-xl);
+      width: 100%;
+      height: 100svh;
+      min-height: 620px;
+      max-height: 980px;
       overflow: hidden;
       container-type: size;
       display: flex;
@@ -159,7 +223,7 @@
       z-index: 0;
     }
 
-    /* True object-fit: cover scaling for 16:9 YouTube iframe */
+    /* Full 16:9 edge-to-edge cover scaling */
     .hero-yt-cover {
       position: absolute;
       top: 50%;
@@ -174,34 +238,52 @@
       z-index: 1;
     }
 
+    /* Subtle readability scrim over upper/mid hero */
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(8, 20, 32, 0.34) 0%,
-        rgba(8, 20, 32, 0.28) 45%,
-        rgba(8, 20, 32, 0.68) 100%
+      background: radial-gradient(
+        circle at 50% 45%,
+        rgba(7, 19, 31, 0.22) 0%,
+        rgba(7, 19, 31, 0.54) 100%
       );
       z-index: 2;
       pointer-events: none;
     }
 
+    /* Mindtrip-style seamless dissolve into white page canvas */
+    .hero-bottom-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 230px;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.18) 32%,
+        rgba(255, 255, 255, 0.68) 68%,
+        #ffffff 100%
+      );
+      z-index: 3;
+      pointer-events: none;
+    }
+
     .hero-center {
       position: relative;
-      z-index: 3;
-      width: min(760px, 90%);
-      padding-top: 28px;
+      z-index: 4;
+      width: min(760px, 90vw);
+      padding-bottom: 64px;
     }
 
     .hero h1 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(3rem, 6.8vw, 5.4rem);
+      font-size: clamp(3.1rem, 7vw, 5.6rem);
       line-height: 1.02;
       letter-spacing: -0.02em;
       margin-bottom: 18px;
-      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     }
 
     .hero h1 em {
@@ -210,281 +292,354 @@
     }
 
     .hero-sub {
-      font-size: clamp(1rem, 1.5vw, 1.12rem);
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 520px;
-      margin: 0 auto 32px;
-      font-weight: 400;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 540px;
+      margin: 0 auto 34px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
 
-    .stream-pill-bar {
+    .hero-pill-group {
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 10px;
       padding: 7px;
       border-radius: var(--radius-pill);
-      background: rgba(15, 23, 32, 0.36);
+      background: rgba(15, 27, 38, 0.38);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
     }
 
-    .mood-tab {
-      padding: 10px 16px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 24px;
       border-radius: var(--radius-pill);
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s ease, background 0.25s ease;
     }
 
-    .mood-tab:hover {
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      color: #091521;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(221, 125, 91, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(221, 125, 91, 0.38);
+    }
+
+    .btn-glass {
       color: #ffffff;
+      padding: 12px 20px;
+    }
+
+    .btn-glass:hover {
       background: rgba(255, 255, 255, 0.14);
     }
 
-    .mood-tab.active {
-      background: #ffffff;
-      color: var(--ink);
+    /* ---------------- BREATHING PACER & EDITORIAL ---------------- */
+    .section {
+      padding: 76px 0 96px;
     }
 
-    .pill-play-btn {
-      display: inline-flex;
+    .breath-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 64px;
       align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, var(--gold), var(--coral));
-      color: #0b1622;
-      font-size: 0.86rem;
-      font-weight: 600;
-      transition: transform 0.25s var(--ease);
     }
 
-    .pill-play-btn:hover { transform: scale(1.03); }
-
-    /* ---------------- SECTIONS & VIDEO-BACKED CHANNEL CARDS ---------------- */
-    .section { padding: 96px 0; }
-
-    .section-intro {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 40px;
-    }
-
-    .section-intro h2 {
+    .section-title {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: clamp(2.2rem, 4.2vw, 3.3rem);
-      line-height: 1.08;
+      font-size: clamp(2.3rem, 4.3vw, 3.4rem);
+      line-height: 1.06;
       letter-spacing: -0.02em;
+      margin-bottom: 18px;
     }
 
-    .section-intro p {
-      max-width: 390px;
+    .lead-copy {
       color: var(--ink-muted);
-      font-size: 0.96rem;
+      font-size: 1.04rem;
+      margin-bottom: 30px;
+      max-width: 520px;
     }
 
-    .video-grid {
+    .pillars {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .video-card {
-      position: relative;
-      aspect-ratio: 9 / 14;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: #0d2133;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 28px;
-      text-align: left;
-      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
-    }
-
-    .video-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 24px 54px rgba(15, 23, 32, 0.14);
-    }
-
-    .card-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-    }
-
-    .yt-bg-iframe {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 116%;
-      height: 116%;
-      transform: translate(-50%, -50%);
-      border: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .card-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(8, 20, 32, 0.04) 40%, rgba(8, 20, 32, 0.82) 100%);
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .card-content {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
-    .card-content h3 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: 2rem;
-      line-height: 1.05;
-      margin-bottom: 6px;
-    }
-
-    .card-content span {
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.84);
-    }
-
-    .card-play-dot {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-      transition: background 0.25s ease, transform 0.25s ease;
-    }
-
-    .video-card:hover .card-play-dot,
-    .video-card.is-playing .card-play-dot {
-      background: #ffffff;
-      color: var(--ink);
-      transform: scale(1.06);
-    }
-
-    /* ---------------- LIVE YOUTUBE PLAYLIST CINEMA ---------------- */
-    .cinema-band { padding: 16px 0 96px; }
-
-    .cinema-frame {
-      border-radius: var(--radius-xl);
-      background: #0a1b2a;
-      color: #ffffff;
-      padding: 44px;
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .cinema-copy .kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #f6cca4;
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .cinema-copy h2 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(2.1rem, 3.8vw, 3rem);
-      line-height: 1.06;
-      margin-bottom: 16px;
-    }
-
-    .cinema-copy p {
-      color: rgba(255, 255, 255, 0.82);
-      font-size: 0.96rem;
-      margin-bottom: 28px;
-    }
-
-    .white-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 24px;
-      border-radius: var(--radius-pill);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: transform 0.25s var(--ease);
-    }
-
-    .white-pill-btn:hover { transform: translateY(-2px); }
-
-    .playlist-embed {
-      aspect-ratio: 16 / 9;
-      width: 100%;
+    .pillar {
+      padding: 20px;
       border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: #06101a;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--sand-soft);
+      border: 1px solid var(--sand-border);
     }
 
-    .playlist-embed iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    /* ---------------- AIRY 3-PILLAR ROW + SIMPLE FAQ ---------------- */
-    .quiet-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
-      padding-bottom: 84px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .quiet-item h3 {
+    .pillar h4 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 1.65rem;
-      margin-bottom: 8px;
+      font-size: 1.38rem;
+      margin-bottom: 4px;
     }
 
-    .quiet-item p {
-      font-size: 0.94rem;
+    .pillar p {
+      font-size: 0.87rem;
       color: var(--ink-muted);
     }
 
+    /* Tidal Coherence Orb */
+    .breath-card {
+      background: linear-gradient(160deg, var(--navy-deep), var(--navy-soft));
+      color: #f4efe6;
+      border-radius: var(--radius-xl);
+      padding: 44px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(7, 19, 31, 0.14);
+    }
+
+    .breath-card::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      background: radial-gradient(circle, rgba(233, 169, 119, 0.14), transparent 60%);
+      pointer-events: none;
+    }
+
+    .breath-card h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    .breath-sub {
+      font-size: 0.88rem;
+      color: rgba(244, 239, 230, 0.72);
+      margin-bottom: 30px;
+    }
+
+    .breath-stage {
+      position: relative;
+      width: 214px;
+      height: 214px;
+      margin: 0 auto 28px;
+      display: grid;
+      place-items: center;
+    }
+
+    .breath-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(135, 181, 174, 0.35);
+      transform: scale(0.76);
+      transition: transform 5s ease-in-out, border-color 1s ease;
+    }
+
+    .breath-orb {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5c396, #d97d5b 75%, #84483a 100%);
+      box-shadow: 0 0 46px rgba(233, 169, 119, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.84);
+      transition: transform 5s cubic-bezier(0.42, 0, 0.58, 1), box-shadow 5s ease;
+      color: #08131e;
+    }
+
+    .breath-stage.inhale .breath-orb {
+      transform: scale(1.22);
+      box-shadow: 0 0 74px rgba(233, 169, 119, 0.72);
+    }
+
+    .breath-stage.inhale .breath-ring {
+      transform: scale(1.12);
+      border-color: rgba(233, 169, 119, 0.72);
+    }
+
+    .breath-phase-label {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+    }
+
+    .breath-count {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    /* ---------------- OCEAN SOUNDSCAPE MIXER ---------------- */
+    .mixer-section {
+      padding: 20px 0 96px;
+    }
+
+    .mixer-panel {
+      background: linear-gradient(155deg, var(--navy-deep) 0%, #0e2438 100%);
+      color: #f4efe6;
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 44px;
+      align-items: center;
+      box-shadow: 0 28px 64px rgba(7, 19, 31, 0.14);
+    }
+
+    .mixer-panel .eyebrow { color: var(--gold); }
+
+    .mixer-panel h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .mixer-panel p {
+      color: rgba(244, 239, 230, 0.76);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .preset-chip {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(244, 239, 230, 0.82);
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .preset-chip.active {
+      background: rgba(233, 169, 119, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .channel-control {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .channel-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .channel-top span:last-child {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 5px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(233, 169, 119, 0.65);
+    }
+
+    /* ---------------- CLEAN YOUTUBE LINK & FAQ ---------------- */
+    .yt-strip {
+      padding: 40px 44px;
+      border-radius: var(--radius-xl);
+      background: var(--sand-soft);
+      border: 1px solid var(--sand-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 84px;
+    }
+
+    .yt-strip h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 6px;
+    }
+
+    .yt-strip p {
+      color: var(--ink-muted);
+      max-width: 540px;
+      font-size: 0.95rem;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: transform 0.25s var(--ease);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-dark:hover { transform: translateY(-2px); }
+
     .faq-wrap {
-      padding-top: 80px;
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
       gap: 48px;
+      padding-bottom: 96px;
     }
 
     .faq-wrap h2 {
@@ -500,7 +655,7 @@
       font-size: 0.96rem;
     }
 
-    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid rgba(15, 27, 38, 0.1); }
 
     .faq-btn {
       width: 100%;
@@ -531,85 +686,14 @@
     .faq-body p {
       padding-bottom: 20px;
       color: var(--ink-muted);
-      font-size: 0.93rem;
-    }
-
-    /* ---------------- FLOATING MINI STREAM DOCK ---------------- */
-    .stream-dock {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translate(-50%, 120%);
-      z-index: 60;
-      width: min(620px, 92vw);
-      padding: 10px 14px 10px 18px;
-      border-radius: var(--radius-pill);
-      background: rgba(15, 23, 32, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
-      transition: transform 0.45s var(--ease);
-    }
-
-    .stream-dock.visible { transform: translate(-50%, 0); }
-
-    .dock-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .dock-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-      box-shadow: 0 0 10px var(--gold);
-    }
-
-    .dock-title {
-      font-size: 0.86rem;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .dock-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .dock-vol {
-      width: 78px;
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
-
-    .dock-toggle {
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.94rem;
     }
 
     /* ---------------- FOOTER ---------------- */
     footer {
-      background: var(--surface);
-      padding: 48px 0 88px;
-      border-top: 1px solid var(--border);
+      background: var(--sand-soft);
+      padding: 48px 0 42px;
+      border-top: 1px solid var(--sand-border);
     }
 
     .footer-top {
@@ -619,7 +703,7 @@
       align-items: center;
       gap: 20px;
       padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--sand-border);
     }
 
     .footer-nav {
@@ -646,42 +730,52 @@
     .footer-fineprint {
       margin-top: 12px;
       font-size: 0.72rem;
-      color: rgba(15, 23, 32, 0.48);
-      max-width: 740px;
+      color: rgba(15, 27, 38, 0.5);
+      max-width: 760px;
     }
 
     /* ---------------- RESPONSIVE ---------------- */
-    @media (max-width: 960px) {
-      .video-grid,
-      .cinema-frame,
-      .quiet-row,
+    @media (max-width: 940px) {
+      .breath-grid,
+      .mixer-panel,
       .faq-wrap {
         grid-template-columns: 1fr;
       }
 
-      .video-card {
-        max-width: 420px;
-        width: 100%;
-        margin-inline: auto;
+      .mixer-panel {
+        padding: 34px 24px;
       }
-
-      .cinema-frame { padding: 32px 24px; }
     }
 
     @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .hero-wrap { padding: 10px 10px 0; }
-      .hero { border-radius: 22px; height: 84svh; }
-      .stream-pill-bar { border-radius: 22px; padding: 10px; }
-      .dock-vol { display: none; }
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .pillars,
+      .sliders-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .yt-strip {
+        padding: 28px 22px;
+      }
+
+      .hero-bottom-fade {
+        height: 170px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-
-  <div class="local-notice" id="local-notice">
-    You are previewing via <strong>file://</strong>—YouTube hides embeds without an HTTP origin (Error 153). Run a local server (e.g. VS Code Live Server or <code>npx serve</code>) or host on Netlify/Vercel to see the live YouTube background videos.
-  </div>
 
   <!-- FLOATING NAV -->
   <header class="topbar">
@@ -696,202 +790,202 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#channels">Channels</a></li>
-        <li><a href="#youtube">1hr Sunrise</a></li>
+        <li><a href="#breath">Tidal Breath</a></li>
+        <li><a href="#soundscape">Ocean Sound</a></li>
         <li><a href="#faq">Guide</a></li>
       </ul>
 
-      <a href="https://www.youtube.com/@AtlanticSunrise" target="_blank" rel="noopener noreferrer" class="nav-cta">
-        Watch &amp; Listen &nearr;
-      </a>
+      <div class="nav-actions">
+        <button class="audio-pill" id="header-audio-btn" type="button" aria-pressed="false">
+          <span class="wave-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="header-audio-label">Ocean Audio</span>
+        </button>
+        <a href="https://www.youtube.com/@AtlanticSunrise" target="_blank" rel="noopener noreferrer" class="nav-cta">
+          YouTube &nearr;
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- FULL-BLEED 16:9 MINDTRIP HERO WITH YOUR 1HR SUNRISE VIDEO -->
-    <div class="hero-wrap">
-      <section class="hero">
-        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <!-- FULL-BLEED EDGE-TO-EDGE HERO (MUTED VIDEO + SMOOTH BOTTOM FADE INTO WHITE) -->
+    <section class="hero">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
-        <iframe
-          class="hero-yt-cover yt-embed-bg"
-          data-src="https://www.youtube-nocookie.com/embed/inEpKYq4zxc?autoplay=1&mute=1&loop=1&playlist=inEpKYq4zxc&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
-          title="1hr Sunrise ocean background"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          aria-hidden="true"
-        ></iframe>
+      <iframe
+        class="hero-yt-cover yt-embed-bg"
+        data-src="https://www.youtube-nocookie.com/embed/inEpKYq4zxc?autoplay=1&mute=1&loop=1&playlist=inEpKYq4zxc&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
+        title="Atlantic Sunrise ocean background"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        aria-hidden="true"
+      ></iframe>
 
-        <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
 
-        <div class="hero-center">
-          <h1>Calm soundtracks for <em>quiet</em> hours.</h1>
-          <p class="hero-sub">
-            Ocean-inspired ambient streams for meditation, focused office work, and slow evening rest.
+      <div class="hero-center">
+        <h1>Calm horizons for <em>quiet</em> hours.</h1>
+        <p class="hero-sub">
+          Ocean-linked stillness for meditation, steady office background focus, and unhurried evening rest.
+        </p>
+
+        <div class="hero-pill-group">
+          <button class="btn btn-primary" id="hero-audio-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+            <span id="hero-audio-label">Play Ocean Sound</span>
+          </button>
+          <a href="#breath" class="btn btn-glass">Tidal Breath &darr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BREATHING PACER & EDITORIAL PILLARS -->
+    <section class="section" id="breath">
+      <div class="wrap breath-grid">
+        <div>
+          <span class="eyebrow">Tidal Rhythm</span>
+          <h2 class="section-title">Stillness shaped to the pace of water.</h2>
+          <p class="lead-copy">
+            Let the horizon run silently while you shape the exact ocean atmosphere your room needs—paired with a simple 10-second breathing cycle whenever you want to reset.
           </p>
 
-          <div class="stream-pill-bar" role="group" aria-label="Choose ocean mood">
-            <button class="mood-tab active" type="button" data-channel="dawn">Meditation</button>
-            <button class="mood-tab" type="button" data-channel="focus">Office Focus</button>
-            <button class="mood-tab" type="button" data-channel="drift">Evening Rest</button>
-            <button class="pill-play-btn" id="hero-play-btn" type="button">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <span id="hero-play-label">Play Stream</span>
-            </button>
+          <div class="pillars">
+            <div class="pillar">
+              <h4>Pure Ocean Sound</h4>
+              <p>All audio comes from the custom ocean mixer—the hero video stays completely silent.</p>
+            </div>
+            <div class="pillar">
+              <h4>Office &amp; Study Ready</h4>
+              <p>Smooth wave textures and soft tones designed to sit comfortably beneath work.</p>
+            </div>
+            <div class="pillar">
+              <h4>Tidal Breath Pacer</h4>
+              <p>A gentle 5-second inhale, 5-second exhale orb to help slow your pace in one minute.</p>
+            </div>
+            <div class="pillar">
+              <h4>More on YouTube</h4>
+              <p>Visit @AtlanticSunrise anytime for full long-form music streams and sunrise visuals.</p>
+            </div>
           </div>
         </div>
-      </section>
-    </div>
 
-    <!-- CLEAN VERTICAL-VIDEO CHANNEL CARDS -->
-    <section class="section" id="channels">
-      <div class="wrap">
-        <div class="section-intro">
-          <h2>Choose your horizon.</h2>
-          <p>Three calm atmospheres built to run effortlessly in the background—no vocals, no clutter.</p>
-        </div>
+        <aside class="breath-card" aria-label="Interactive Tidal Breathing Pacer">
+          <h3>Tidal Coherence</h3>
+          <p class="breath-sub">Follow the rising and receding orb for a steady ocean breath.</p>
 
-        <div class="video-grid">
-          <button class="video-card" type="button" data-channel="dawn" id="card-dawn">
-            <canvas class="card-canvas" data-theme="dawn" aria-hidden="true"></canvas>
-            <iframe
-              class="yt-bg-iframe yt-embed-bg"
-              data-src="https://www.youtube-nocookie.com/embed/m-ZOtj-H_f4?autoplay=1&mute=1&loop=1&playlist=m-ZOtj-H_f4&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
-              title="Ocean Wind and Waves preview"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              aria-hidden="true"
-            ></iframe>
-            <div class="card-scrim"></div>
-            <div class="card-content">
-              <div>
-                <h3>Ocean Wind &amp; Waves</h3>
-                <span>Meditation &amp; slow breath</span>
-              </div>
-              <div class="card-play-dot" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"/></svg>
-              </div>
+          <div class="breath-stage" id="breath-stage">
+            <div class="breath-ring"></div>
+            <div class="breath-orb">
+              <span class="breath-phase-label" id="breath-label">Ready</span>
+              <span class="breath-count" id="breath-count">5s in · 5s out</span>
             </div>
-          </button>
+          </div>
 
-          <button class="video-card" type="button" data-channel="focus" id="card-focus">
-            <canvas class="card-canvas" data-theme="focus" aria-hidden="true"></canvas>
-            <iframe
-              class="yt-bg-iframe yt-embed-bg"
-              data-src="https://www.youtube-nocookie.com/embed/svo0KIfRptA?autoplay=1&mute=1&loop=1&playlist=svo0KIfRptA&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
-              title="Sky on Fire preview"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              aria-hidden="true"
-            ></iframe>
-            <div class="card-scrim"></div>
-            <div class="card-content">
-              <div>
-                <h3>Sky on Fire</h3>
-                <span>Steady office background</span>
-              </div>
-              <div class="card-play-dot" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"/></svg>
-              </div>
-            </div>
-          </button>
-
-          <button class="video-card" type="button" data-channel="drift" id="card-drift">
-            <canvas class="card-canvas" data-theme="drift" aria-hidden="true"></canvas>
-            <iframe
-              class="yt-bg-iframe yt-embed-bg"
-              data-src="https://www.youtube-nocookie.com/embed/k8YKQIhWtJo?autoplay=1&mute=1&loop=1&playlist=k8YKQIhWtJo&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
-              title="Peaceful Evening Meditation preview"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              aria-hidden="true"
-            ></iframe>
-            <div class="card-scrim"></div>
-            <div class="card-content">
-              <div>
-                <h3>Evening Meditation</h3>
-                <span>Low-tempo unwinding</span>
-              </div>
-              <div class="card-play-dot" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"/></svg>
-              </div>
-            </div>
-          </button>
-        </div>
+          <button class="btn btn-primary" id="breath-toggle" type="button">Begin Tidal Breath</button>
+        </aside>
       </div>
     </section>
 
-    <!-- LIVE 1HR SUNRISE + YOUTUBE PLAYLIST CINEMA -->
-    <section class="cinema-band" id="youtube">
+    <!-- INTERACTIVE OCEAN SOUNDSCAPE MIXER -->
+    <section class="mixer-section" id="soundscape">
       <div class="wrap">
-        <div class="cinema-frame">
-          <div class="cinema-copy">
-            <span class="kicker">Featured 1-Hour Stream</span>
-            <h2>Leave the sunrise on in the background.</h2>
+        <div class="mixer-panel">
+          <div>
+            <span class="eyebrow">Interactive Ocean Sound</span>
+            <h2>Sculpt Your Ocean Atmosphere</h2>
             <p>
-              Stream our 1-hour Sunrise focus and meditation session directly—or open the full @AtlanticSunrise playlist on YouTube for any monitor or TV.
+              Blend shorebreak waves, deep pelagic swell, coastal breeze, and soft dawn harmonics right in your browser—or pick a preset mood below.
             </p>
-            <a href="https://www.youtube.com/@AtlanticSunrise" target="_blank" rel="noopener noreferrer" class="white-pill-btn">
-              Open @AtlanticSunrise &nearr;
-            </a>
+
+            <div class="preset-row" role="group" aria-label="Ocean Sound Presets">
+              <button class="preset-chip active" type="button" data-preset="dawn">First Light</button>
+              <button class="preset-chip" type="button" data-preset="office">Office Focus</button>
+              <button class="preset-chip" type="button" data-preset="evening">Evening Tide</button>
+            </div>
+
+            <button class="btn btn-primary" id="mixer-power-btn" type="button">Play Ocean Sound</button>
           </div>
 
-          <div class="playlist-embed">
-            <iframe
-              class="yt-embed-player"
-              data-src="https://www.youtube-nocookie.com/embed/inEpKYq4zxc?list=PLm57B3w3xsKNQtK-7JtF7CaenyWMUZFDg&rel=0&modestbranding=1"
-              title="Relaxing Music for Stress Relief, Meditation, Peace, Calm & Focus and Quiet Study - 1hr Sunrise"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
+          <div class="sliders-grid">
+            <div class="channel-control">
+              <div class="channel-top">
+                <span>Shorebreak Waves</span>
+                <span id="val-waves">65%</span>
+              </div>
+              <input type="range" id="mix-waves" min="0" max="100" value="65" aria-label="Shorebreak Waves volume"/>
+            </div>
+
+            <div class="channel-control">
+              <div class="channel-top">
+                <span>Deep Ocean Swell</span>
+                <span id="val-swell">50%</span>
+              </div>
+              <input type="range" id="mix-swell" min="0" max="100" value="50" aria-label="Deep Ocean Swell volume"/>
+            </div>
+
+            <div class="channel-control">
+              <div class="channel-top">
+                <span>Coastal Breeze</span>
+                <span id="val-breeze">30%</span>
+              </div>
+              <input type="range" id="mix-breeze" min="0" max="100" value="30" aria-label="Coastal Breeze volume"/>
+            </div>
+
+            <div class="channel-control">
+              <div class="channel-top">
+                <span>Dawn Harmonics</span>
+                <span id="val-chime">25%</span>
+              </div>
+              <input type="range" id="mix-chime" min="0" max="100" value="25" aria-label="Dawn Harmonics volume"/>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- AIRY STANDARDS + FAQ -->
-    <section class="section" style="padding-top: 20px;" id="faq">
+    <!-- CLEAN YOUTUBE CALLOUT & SIMPLE FAQ -->
+    <section id="faq">
       <div class="wrap">
-        <div class="quiet-row">
-          <div class="quiet-item">
-            <h3>Zero clutter.</h3>
-            <p>Just press play and let steady ocean textures soften the room around you.</p>
+        <div class="yt-strip">
+          <div>
+            <h3>Prefer full-length music soundtracks?</h3>
+            <p>
+              Stream our ocean-inspired music mixes for meditation, stress relief, and quiet study directly on our YouTube channel.
+            </p>
           </div>
-          <div class="quiet-item">
-            <h3>Lyric-free focus.</h3>
-            <p>Designed to sit underneath reading, writing, and quiet desk hours without distraction.</p>
-          </div>
-          <div class="quiet-item">
-            <h3>Free to stream.</h3>
-            <p>Listen right here in your browser or keep the playlist running on YouTube anytime.</p>
-          </div>
+          <a href="https://www.youtube.com/@AtlanticSunrise" target="_blank" rel="noopener noreferrer" class="btn-dark">
+            Listen on @AtlanticSunrise &nearr;
+          </a>
         </div>
 
         <div class="faq-wrap">
           <div>
             <h2>Common questions.</h2>
-            <p class="lead">Everything you need to start streaming Atlantic Sunrise.</p>
+            <p class="lead">Simple details on how Atlantic Sunrise works.</p>
           </div>
 
           <div>
             <div class="faq-item open">
               <button class="faq-btn" type="button">
-                <span>Where can I stream full soundtracks?</span>
+                <span>Where does the ocean sound on this page come from?</span>
                 <span class="faq-plus">+</span>
               </button>
               <div class="faq-body" style="max-height: 150px;">
-                <p>Press play in the hero or choose a mood card above for continuous background audio, or use the featured 1-hour Sunrise player to stream @AtlanticSunrise on your desktop, phone, or TV.</p>
+                <p>The background video in the hero is completely muted. All audio on this page comes from the built-in Ocean Soundscape Mixer so you can adjust waves, swell, breeze, and chimes freely.</p>
               </div>
             </div>
 
             <div class="faq-item">
               <button class="faq-btn" type="button">
-                <span>Are these good for office background noise?</span>
+                <span>Where can I stream full instrumental soundtracks?</span>
                 <span class="faq-plus">+</span>
               </button>
               <div class="faq-body">
-                <p>Yes—our streams are paced without vocals or sudden volume jumps so they blend gently into work and study spaces.</p>
+                <p>Visit @AtlanticSunrise on YouTube for full-length sunrise and ocean-inspired ambient music streams built for meditation, relaxation, and office background listening.</p>
               </div>
             </div>
 
@@ -901,7 +995,7 @@
                 <span class="faq-plus">+</span>
               </button>
               <div class="faq-body">
-                <p>No. All soundtracks are shared purely for streaming.</p>
+                <p>No. Everything is free to stream right here or on YouTube.</p>
               </div>
             </div>
           </div>
@@ -910,36 +1004,24 @@
     </section>
   </main>
 
-  <!-- FLOATING MINI STREAM DOCK -->
-  <aside class="stream-dock" id="stream-dock" aria-label="Streaming Controls">
-    <div class="dock-info">
-      <span class="dock-dot"></span>
-      <span class="dock-title" id="dock-title">Ocean Wind &amp; Waves · Meditation</span>
-    </div>
-    <div class="dock-actions">
-      <input class="dock-vol" id="dock-vol" type="range" min="0" max="100" value="75" aria-label="Stream volume" />
-      <button class="dock-toggle" id="dock-toggle" type="button">Pause</button>
-    </div>
-  </aside>
-
   <!-- FOOTER -->
   <footer>
     <div class="wrap">
       <div class="footer-top">
         <a href="#top" class="brand">Atlantic Sunrise</a>
         <ul class="footer-nav">
-          <li><a href="#channels">Channels</a></li>
-          <li><a href="#youtube">1hr Sunrise</a></li>
+          <li><a href="#breath">Tidal Breath</a></li>
+          <li><a href="#soundscape">Ocean Sound</a></li>
           <li><a href="https://www.youtube.com/@AtlanticSunrise" target="_blank" rel="noopener noreferrer">YouTube (@AtlanticSunrise)</a></li>
           <li><a href="#faq">Guide</a></li>
         </ul>
       </div>
       <div class="footer-meta">
         <span>&copy; <span id="year"></span> Atlantic Sunrise.</span>
-        <span>Ocean-inspired ambient streams.</span>
+        <span>Ocean-inspired relaxation &amp; ambient soundscapes.</span>
       </div>
       <p class="footer-fineprint">
-        Audio Notice: Soundtracks shared by Atlantic Sunrise are composed with AI-assisted music generation tools and curated for meditation, relaxation, and background focus rather than live field recordings.
+        Audio Notice: The interactive ocean mixer generates real-time ambient audio directly in your browser, and music soundtracks shared on the Atlantic Sunrise YouTube channel are composed using AI-assisted music generation tools for meditation, relaxation, and background focus.
       </p>
     </div>
   </footer>
@@ -948,253 +1030,298 @@
     (() => {
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      // Prevent Error 153 when opened directly as a local file://
+      // Load YouTube Hero background only on HTTP/HTTPS (avoids Error 153 on file://)
       const isFileProtocol = window.location.protocol === "file:";
-      const notice = document.getElementById("local-notice");
-      if (isFileProtocol) {
-        notice.classList.add("visible");
-      }
-
-      document.querySelectorAll(".yt-embed-bg, .yt-embed-player").forEach(iframe => {
+      document.querySelectorAll(".yt-embed-bg").forEach(iframe => {
         if (!isFileProtocol) {
           iframe.src = iframe.dataset.src;
-        } else if (iframe.classList.contains("yt-embed-bg")) {
-          iframe.style.display = "none";
         } else {
-          // Keep the main player linked cleanly on file://
-          iframe.outerHTML = `<div style="display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:#f4efe6;"><div><p style="margin-bottom:14px;opacity:0.85;">YouTube embeds require HTTP/HTTPS to load (not file://).</p><a href="https://www.youtube.com/watch?v=inEpKYq4zxc" target="_blank" rel="noopener noreferrer" class="white-pill-btn">Watch 1hr Sunrise on YouTube &nearr;</a></div></div>`;
+          iframe.style.display = "none";
         }
       });
 
-      // Fallback canvas animation (renders beneath YouTube embeds while loading)
-      function startCanvasScene(canvas, theme) {
-        const ctx = canvas.getContext("2d");
-        let w = 0, h = 0, t = Math.random() * 10;
+      // Fallback Sunrise Ocean Canvas (renders beneath Hero video while loading)
+      const canvas = document.getElementById("hero-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, t = 0;
 
-        const palettes = {
-          hero:  { skyTop: "#091929", skyMid: "#2c465c", skyLow: "#d98963", seaTop: "#1f374b", seaBot: "#071420" },
-          dawn:  { skyTop: "#152b44", skyMid: "#5b6276", skyLow: "#e59b72", seaTop: "#274156", seaBot: "#091826" },
-          focus: { skyTop: "#081c2c", skyMid: "#1b4b5e", skyLow: "#7db2ad", seaTop: "#123747", seaBot: "#06141f" },
-          drift: { skyTop: "#121629", skyMid: "#433c5c", skyLow: "#c47d6b", seaTop: "#1d263b", seaBot: "#080c17" }
-        };
-        const pal = palettes[theme] || palettes.hero;
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = Math.max(1, w * dpr);
+        canvas.height = Math.max(1, h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
 
-        function resize() {
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          w = canvas.clientWidth;
-          h = canvas.clientHeight;
-          canvas.width = Math.max(1, w * dpr);
-          canvas.height = Math.max(1, h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        window.addEventListener("resize", resize);
-        resize();
+      function drawHeroCanvas() {
+        t += 0.007;
+        const hy = h * 0.58;
+        const sky = ctx.createLinearGradient(0, 0, 0, hy);
+        sky.addColorStop(0, "#081726");
+        sky.addColorStop(0.55, "#2b455b");
+        sky.addColorStop(1, "#dc8a63");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, hy + 2);
 
-        function frame() {
-          t += 0.007;
-          const hy = h * 0.58;
-          const sky = ctx.createLinearGradient(0, 0, 0, hy);
-          sky.addColorStop(0, pal.skyTop);
-          sky.addColorStop(0.55, pal.skyMid);
-          sky.addColorStop(1, pal.skyLow);
-          ctx.fillStyle = sky;
-          ctx.fillRect(0, 0, w, hy + 2);
+        const sx = w * 0.62, sy = hy - h * 0.04;
+        const glow = ctx.createRadialGradient(sx, sy, 8, sx, sy, Math.max(w * 0.36, 200));
+        glow.addColorStop(0, "rgba(255, 228, 192, 0.9)");
+        glow.addColorStop(0.35, "rgba(233, 169, 119, 0.25)");
+        glow.addColorStop(1, "rgba(233, 169, 119, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, hy + 80);
 
-          const sea = ctx.createLinearGradient(0, hy, 0, h);
-          sea.addColorStop(0, pal.seaTop);
-          sea.addColorStop(1, pal.seaBot);
-          ctx.fillStyle = sea;
-          ctx.fillRect(0, hy, w, h - hy);
+        const sea = ctx.createLinearGradient(0, hy, 0, h);
+        sea.addColorStop(0, "#1f374b");
+        sea.addColorStop(1, "#071420");
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, hy, w, h - hy);
 
-          for (let i = 0; i < 3; i++) {
-            const baseY = hy + (h - hy) * (0.14 + i * 0.25);
-            ctx.beginPath();
-            ctx.moveTo(0, h);
-            for (let x = 0; x <= w; x += 20) {
-              const y = baseY + Math.sin(x * 0.009 + t * (1 - i * 0.2)) * (6 + i * 3);
-              ctx.lineTo(x, y);
-            }
-            ctx.lineTo(w, h);
-            ctx.closePath();
-            ctx.fillStyle = `rgba(6, 17, 29, ${0.22 + i * 0.22})`;
-            ctx.fill();
+        for (let i = 0; i < 3; i++) {
+          const baseY = hy + (h - hy) * (0.14 + i * 0.24);
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 20) {
+            const y = baseY + Math.sin(x * 0.009 + t * (1 - i * 0.2)) * (6 + i * 3);
+            ctx.lineTo(x, y);
           }
-
-          requestAnimationFrame(frame);
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(6, 17, 29, ${0.22 + i * 0.22})`;
+          ctx.fill();
         }
-        requestAnimationFrame(frame);
+        requestAnimationFrame(drawHeroCanvas);
+      }
+      requestAnimationFrame(drawHeroCanvas);
+
+      // 1. Tidal Coherence Breathing Pacer
+      const breathBtn = document.getElementById("breath-toggle");
+      const breathStage = document.getElementById("breath-stage");
+      const breathLabel = document.getElementById("breath-label");
+      const breathCount = document.getElementById("breath-count");
+      let breathInterval = null;
+      let breathRunning = false;
+
+      breathBtn.addEventListener("click", () => {
+        breathRunning = !breathRunning;
+        if (!breathRunning) {
+          clearInterval(breathInterval);
+          breathStage.classList.remove("inhale");
+          breathLabel.textContent = "Ready";
+          breathCount.textContent = "5s in · 5s out";
+          breathBtn.textContent = "Begin Tidal Breath";
+          return;
+        }
+
+        breathBtn.textContent = "Pause Breath";
+        let sec = 0;
+        const cycle = () => {
+          const pos = sec % 10;
+          if (pos < 5) {
+            breathStage.classList.add("inhale");
+            breathLabel.textContent = "Inhale";
+            breathCount.textContent = `${5 - pos}s rising tide`;
+          } else {
+            breathStage.classList.remove("inhale");
+            breathLabel.textContent = "Exhale";
+            breathCount.textContent = `${10 - pos}s receding wave`;
+          }
+          sec++;
+        };
+        cycle();
+        breathInterval = setInterval(cycle, 1000);
+      });
+
+      // 2. Web Audio API Interactive Ocean Soundscape Mixer (100% Ocean Audio, No Video Audio)
+      let audioCtx = null;
+      let masterGain = null;
+      let isPlaying = false;
+      const gains = { waves: null, swell: null, breeze: null, chime: null };
+
+      const sliderWaves = document.getElementById("mix-waves");
+      const sliderSwell = document.getElementById("mix-swell");
+      const sliderBreeze = document.getElementById("mix-breeze");
+      const sliderChime = document.getElementById("mix-chime");
+
+      function createNoiseBuffer(ctx, type) {
+        const bufferSize = ctx.sampleRate * 4;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, lastOut = 0;
+
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          if (type === "pink") {
+            b0 = 0.99765 * b0 + white * 0.0990460;
+            b1 = 0.96300 * b1 + white * 0.2965164;
+            b2 = 0.57000 * b2 + white * 1.0526913;
+            data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.12;
+          } else {
+            data[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = data[i];
+            data[i] *= 2.8;
+          }
+        }
+        return buffer;
       }
 
-      startCanvasScene(document.getElementById("hero-canvas"), "hero");
-      document.querySelectorAll(".card-canvas").forEach(c => startCanvasScene(c, c.dataset.theme));
-
-      // Streaming Engine
-      const channels = {
-        dawn:  { label: "Ocean Wind & Waves · Meditation", audioUrl: "", waves: 0.34, swell: 0.22, chime: 0.045 },
-        focus: { label: "Sky on Fire · Office Focus", audioUrl: "", waves: 0.28, swell: 0.28, chime: 0.015 },
-        drift: { label: "Evening Meditation · Unwinding", audioUrl: "", waves: 0.24, swell: 0.36, chime: 0.03 }
-      };
-
-      let activeChannel = "dawn";
-      let isPlaying = false;
-      let audioCtx = null, masterGain = null, waveGain = null, swellGain = null, chimeGain = null;
-      const htmlAudio = new Audio();
-      htmlAudio.loop = true;
-      htmlAudio.crossOrigin = "anonymous";
-
-      const dock = document.getElementById("stream-dock");
-      const dockTitle = document.getElementById("dock-title");
-      const dockToggle = document.getElementById("dock-toggle");
-      const dockVol = document.getElementById("dock-vol");
-      const heroPlayBtn = document.getElementById("hero-play-btn");
-      const heroPlayLabel = document.getElementById("hero-play-label");
-
-      function initSynth() {
+      function initAudioEngine() {
         const AC = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AC();
         masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.0001;
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
         masterGain.connect(audioCtx.destination);
 
-        const len = audioCtx.sampleRate * 4;
-        const pink = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const brown = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        const pd = pink.getChannelData(0), bd = brown.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, last = 0;
+        const pinkBuf = createNoiseBuffer(audioCtx, "pink");
+        const brownBuf = createNoiseBuffer(audioCtx, "brown");
 
-        for (let i = 0; i < len; i++) {
-          const w = Math.random() * 2 - 1;
-          b0 = 0.99765 * b0 + w * 0.0990460;
-          b1 = 0.96300 * b1 + w * 0.2965164;
-          b2 = 0.57000 * b2 + w * 1.0526913;
-          pd[i] = (b0 + b1 + b2 + w * 0.1848) * 0.12;
-          bd[i] = (last + 0.02 * w) / 1.02;
-          last = bd[i];
-          bd[i] *= 2.6;
-        }
+        // Shorebreak Waves
+        const waveSrc = audioCtx.createBufferSource();
+        waveSrc.buffer = pinkBuf;
+        waveSrc.loop = true;
+        const waveFilter = audioCtx.createBiquadFilter();
+        waveFilter.type = "lowpass";
+        waveFilter.frequency.value = 460;
+        const waveLfo = audioCtx.createOscillator();
+        waveLfo.frequency.value = 0.11;
+        const waveLfoGain = audioCtx.createGain();
+        waveLfoGain.gain.value = 280;
+        waveLfo.connect(waveLfoGain).connect(waveFilter.frequency);
+        gains.waves = audioCtx.createGain();
+        gains.waves.gain.value = (sliderWaves.value / 100) * 0.55;
+        waveSrc.connect(waveFilter).connect(gains.waves).connect(masterGain);
+        waveSrc.start();
+        waveLfo.start();
 
-        const wSrc = audioCtx.createBufferSource();
-        wSrc.buffer = pink; wSrc.loop = true;
-        const wFilt = audioCtx.createBiquadFilter();
-        wFilt.type = "lowpass"; wFilt.frequency.value = 460;
-        const lfo = audioCtx.createOscillator();
-        lfo.frequency.value = 0.11;
-        const lfoGain = audioCtx.createGain();
-        lfoGain.gain.value = 260;
-        lfo.connect(lfoGain).connect(wFilt.frequency);
-        waveGain = audioCtx.createGain();
-        wSrc.connect(wFilt).connect(waveGain).connect(masterGain);
-        wSrc.start(); lfo.start();
+        // Deep Ocean Swell
+        const swellSrc = audioCtx.createBufferSource();
+        swellSrc.buffer = brownBuf;
+        swellSrc.loop = true;
+        const swellFilter = audioCtx.createBiquadFilter();
+        swellFilter.type = "lowpass";
+        swellFilter.frequency.value = 180;
+        gains.swell = audioCtx.createGain();
+        gains.swell.gain.value = (sliderSwell.value / 100) * 0.5;
+        swellSrc.connect(swellFilter).connect(gains.swell).connect(masterGain);
+        swellSrc.start();
 
-        const sSrc = audioCtx.createBufferSource();
-        sSrc.buffer = brown; sSrc.loop = true;
-        const sFilt = audioCtx.createBiquadFilter();
-        sFilt.type = "lowpass"; sFilt.frequency.value = 175;
-        swellGain = audioCtx.createGain();
-        sSrc.connect(sFilt).connect(swellGain).connect(masterGain);
-        sSrc.start();
+        // Coastal Breeze
+        const breezeSrc = audioCtx.createBufferSource();
+        breezeSrc.buffer = pinkBuf;
+        breezeSrc.loop = true;
+        const breezeFilter = audioCtx.createBiquadFilter();
+        breezeFilter.type = "bandpass";
+        breezeFilter.frequency.value = 950;
+        breezeFilter.Q.value = 0.7;
+        gains.breeze = audioCtx.createGain();
+        gains.breeze.gain.value = (sliderBreeze.value / 100) * 0.16;
+        breezeSrc.connect(breezeFilter).connect(gains.breeze).connect(masterGain);
+        breezeSrc.start();
 
-        chimeGain = audioCtx.createGain();
-        chimeGain.connect(masterGain);
-        const notes = [261.63, 293.66, 329.63, 392.00, 440.00];
+        // Dawn Harmonics
+        gains.chime = audioCtx.createGain();
+        gains.chime.gain.value = (sliderChime.value / 100) * 0.12;
+        gains.chime.connect(masterGain);
+
+        const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
         setInterval(() => {
-          if (!isPlaying || !audioCtx || channels[activeChannel].audioUrl) return;
+          if (!isPlaying || !audioCtx || sliderChime.value === "0") return;
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
-          const ng = audioCtx.createGain();
+          const noteGain = audioCtx.createGain();
           osc.type = "sine";
           osc.frequency.value = notes[Math.floor(Math.random() * notes.length)];
-          ng.gain.setValueAtTime(0.0001, now);
-          ng.gain.linearRampToValueAtTime(0.3, now + 0.7);
-          ng.gain.exponentialRampToValueAtTime(0.0001, now + 5.2);
-          osc.connect(ng).connect(chimeGain);
-          osc.start(now); osc.stop(now + 5.3);
-        }, 4400);
+          noteGain.gain.setValueAtTime(0.0001, now);
+          noteGain.gain.linearRampToValueAtTime(0.28, now + 0.6);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 5.5);
+          osc.connect(noteGain).connect(gains.chime);
+          osc.start(now);
+          osc.stop(now + 5.6);
+        }, 4200);
       }
 
-      function syncUI() {
-        dockTitle.textContent = channels[activeChannel].label;
-        heroPlayLabel.textContent = isPlaying ? "Pause Stream" : "Play Stream";
-        dockToggle.textContent = isPlaying ? "Pause" : "Play";
-        dock.classList.toggle("visible", isPlaying || dock.classList.contains("opened"));
+      const headerAudioBtn = document.getElementById("header-audio-btn");
+      const headerAudioLabel = document.getElementById("header-audio-label");
+      const heroAudioBtn = document.getElementById("hero-audio-btn");
+      const heroAudioLabel = document.getElementById("hero-audio-label");
+      const mixerPowerBtn = document.getElementById("mixer-power-btn");
 
-        document.querySelectorAll(".mood-tab").forEach(btn => {
-          btn.classList.toggle("active", btn.dataset.channel === activeChannel);
-        });
-        document.querySelectorAll(".video-card").forEach(card => {
-          card.classList.toggle("is-playing", isPlaying && card.dataset.channel === activeChannel);
-        });
+      function updateAudioUI() {
+        headerAudioBtn.classList.toggle("active", isPlaying);
+        headerAudioBtn.setAttribute("aria-pressed", String(isPlaying));
+        headerAudioLabel.textContent = isPlaying ? "Ocean Playing" : "Ocean Audio";
+        heroAudioLabel.textContent = isPlaying ? "Pause Ocean Sound" : "Play Ocean Sound";
+        mixerPowerBtn.textContent = isPlaying ? "Pause Ocean Sound" : "Play Ocean Sound";
       }
 
-      function playChannel(key, toggleIfSame = false) {
-        if (toggleIfSame && activeChannel === key && isPlaying) {
-          stopStream();
-          return;
-        }
-        activeChannel = key;
-        const ch = channels[key];
-        const vol = dockVol.value / 100;
+      function toggleAudio() {
+        if (!audioCtx) initAudioEngine();
+        if (audioCtx.state === "suspended") audioCtx.resume();
 
-        if (ch.audioUrl) {
-          if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
-          if (htmlAudio.src !== ch.audioUrl) htmlAudio.src = ch.audioUrl;
-          htmlAudio.volume = vol;
-          htmlAudio.play();
-        } else {
-          htmlAudio.pause();
-          if (!audioCtx) initSynth();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          const now = audioCtx.currentTime;
-          waveGain.gain.setTargetAtTime(ch.waves, now, 0.3);
-          swellGain.gain.setTargetAtTime(ch.swell, now, 0.3);
-          chimeGain.gain.setTargetAtTime(ch.chime, now, 0.3);
+        const now = audioCtx.currentTime;
+        isPlaying = !isPlaying;
+
+        if (isPlaying) {
           masterGain.gain.cancelScheduledValues(now);
-          masterGain.gain.setTargetAtTime(vol, now, 0.45);
+          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.001), now);
+          masterGain.gain.linearRampToValueAtTime(0.8, now + 1.2);
+        } else {
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.7);
         }
-
-        isPlaying = true;
-        dock.classList.add("opened");
-        syncUI();
+        updateAudioUI();
       }
 
-      function stopStream() {
-        isPlaying = false;
-        htmlAudio.pause();
-        if (masterGain && audioCtx) {
-          masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.25);
-        }
-        syncUI();
+      headerAudioBtn.addEventListener("click", toggleAudio);
+      heroAudioBtn.addEventListener("click", toggleAudio);
+      mixerPowerBtn.addEventListener("click", toggleAudio);
+
+      function bindSlider(slider, readoutId, key, scale) {
+        const readout = document.getElementById(readoutId);
+        slider.addEventListener("input", () => {
+          readout.textContent = `${slider.value}%`;
+          if (gains[key] && audioCtx) {
+            gains[key].gain.setTargetAtTime((slider.value / 100) * scale, audioCtx.currentTime, 0.1);
+          }
+        });
       }
 
-      heroPlayBtn.addEventListener("click", () => {
-        isPlaying ? stopStream() : playChannel(activeChannel);
-      });
+      bindSlider(sliderWaves, "val-waves", "waves", 0.55);
+      bindSlider(sliderSwell, "val-swell", "swell", 0.5);
+      bindSlider(sliderBreeze, "val-breeze", "breeze", 0.16);
+      bindSlider(sliderChime, "val-chime", "chime", 0.12);
 
-      dockToggle.addEventListener("click", () => {
-        isPlaying ? stopStream() : playChannel(activeChannel);
-      });
+      // Quick Mood Presets for the Ocean Mixer
+      const presets = {
+        dawn:    { waves: 65, swell: 50, breeze: 30, chime: 25 },
+        office:  { waves: 55, swell: 60, breeze: 40, chime: 5 },
+        evening: { waves: 45, swell: 75, breeze: 15, chime: 20 }
+      };
 
-      dockVol.addEventListener("input", () => {
-        const v = dockVol.value / 100;
-        htmlAudio.volume = v;
-        if (isPlaying && masterGain && audioCtx) {
-          masterGain.gain.setTargetAtTime(v, audioCtx.currentTime, 0.08);
-        }
-      });
+      document.querySelectorAll(".preset-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const p = presets[chip.dataset.preset];
+          if (!p) return;
+          document.querySelectorAll(".preset-chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
 
-      document.querySelectorAll(".mood-tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeChannel = btn.dataset.channel;
-          if (isPlaying) playChannel(activeChannel);
-          else syncUI();
+          sliderWaves.value = p.waves;
+          sliderSwell.value = p.swell;
+          sliderBreeze.value = p.breeze;
+          sliderChime.value = p.chime;
+
+          sliderWaves.dispatchEvent(new Event("input"));
+          sliderSwell.dispatchEvent(new Event("input"));
+          sliderBreeze.dispatchEvent(new Event("input"));
+          sliderChime.dispatchEvent(new Event("input"));
         });
       });
 
-      document.querySelectorAll(".video-card").forEach(card => {
-        card.addEventListener("click", () => playChannel(card.dataset.channel, true));
-      });
-
-      // FAQ Accordion
+      // 3. FAQ Accordion
       document.querySelectorAll(".faq-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const item = btn.parentElement;
