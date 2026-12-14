@@ -236,6 +236,20 @@
       border: 0;
       pointer-events: none;
       z-index: 1;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+    }
+
+    .hero-yt-cover.playing { opacity: 1; }
+
+    /* Still frame of the video, shown the instant the page opens */
+    .hero-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
     }
 
     .hero-scrim {
@@ -796,6 +810,16 @@
     <section class="hero">
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
+      <img
+        id="hero-poster"
+        class="hero-poster"
+        src="https://i.ytimg.com/vi/fuwjKMmqtCA/maxresdefault.jpg"
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/fuwjKMmqtCA/hqdefault.jpg'}else{this.remove()}"
+      />
+
       <iframe
         id="hero-yt-player"
         class="hero-yt-cover"
@@ -1023,23 +1047,18 @@
         ytEl.style.display = "none";
       } else {
         const originParam = encodeURIComponent(window.location.origin);
-        ytEl.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&mute=1&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&origin=${originParam}`;
+        ytEl.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&mute=1&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&loop=1&playlist=${videoId}&origin=${originParam}`;
 
         window.onYouTubeIframeAPIReady = () => {
           new YT.Player("hero-yt-player", {
             events: {
-              onReady: (e) => {
-                e.target.mute();
-                e.target.playVideo();
-              },
+              onReady: (e) => e.target.mute(),
               onStateChange: (e) => {
-                if (e.data === YT.PlayerState.ENDED) {
-                  e.target.seekTo(0);
-                  e.target.playVideo();
-                }
+                // Fade in once, the first time it really plays, and stay visible
+                if (e.data === YT.PlayerState.PLAYING) ytEl.classList.add("playing");
               },
               onError: () => {
-                // Hide broken YouTube box gracefully if video restricts embedding
+                // The still image stays if the video can't play
                 ytEl.style.display = "none";
               }
             }
