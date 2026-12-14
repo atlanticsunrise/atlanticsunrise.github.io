@@ -228,8 +228,8 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 178%;
-      height: 115%;
+      width: max(112vw, calc(112svh * 16 / 9));
+      height: max(112svh, calc(112vw * 9 / 16));
       width: max(112cqw, calc(112cqh * 16 / 9));
       height: max(112cqh, calc(112cqw * 9 / 16));
       transform: translate(-50%, -50%);
@@ -808,14 +808,15 @@
   </header>
 
   <main id="top">
-    <!-- FULL-BLEED EDGE-TO-EDGE HERO (MUTED VIDEO + SMOOTH BOTTOM FADE INTO WHITE) -->
+    <!-- FULL-BLEED EDGE-TO-EDGE HERO (MUTED LOOPING VIDEO + SMOOTH BOTTOM FADE INTO WHITE) -->
     <section class="hero">
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
       <iframe
         class="hero-yt-cover yt-embed-bg"
-        data-src="https://www.youtube-nocookie.com/embed/inEpKYq4zxc?autoplay=1&mute=1&loop=1&playlist=inEpKYq4zxc&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
-        title="Atlantic Sunrise ocean background"
+        src="https://www.youtube-nocookie.com/embed/GbM5gm9RmfE?autoplay=1&mute=1&loop=1&playlist=GbM5gm9RmfE&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
+        data-src="https://www.youtube-nocookie.com/embed/GbM5gm9RmfE?autoplay=1&mute=1&loop=1&playlist=GbM5gm9RmfE&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3"
+        title="Refocus | Relax | Rest @Atlantic Sunrise"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
         aria-hidden="true"
