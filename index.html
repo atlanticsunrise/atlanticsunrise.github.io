@@ -198,7 +198,7 @@
       opacity: 0.92;
     }
 
-    /* ---------------- FULL-BLEED EDGE-TO-EDGE HERO WITH BOTTOM FADE ---------------- */
+    /* ---------------- FULL-BLEED EDGE-TO-EDGE HERO WITH LIGHT FADE ---------------- */
     .hero {
       position: relative;
       width: 100%;
@@ -212,7 +212,7 @@
       justify-content: center;
       text-align: center;
       color: #ffffff;
-      background: #091826;
+      background: #0d2236;
     }
 
     .hero-canvas {
@@ -223,7 +223,7 @@
       z-index: 0;
     }
 
-    /* Full 16:9 edge-to-edge cover scaling */
+    /* Full 16:9 edge-to-edge cover scaling — always bright and visible */
     .hero-yt-cover {
       position: absolute;
       top: 50%;
@@ -236,17 +236,16 @@
       border: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0;
-      transition: opacity 0.8s ease;
     }
 
+    /* Whisper-light scrim just enough for white headline legibility */
     .hero-scrim {
       position: absolute;
       inset: 0;
       background: radial-gradient(
         circle at 50% 45%,
-        rgba(7, 19, 31, 0.22) 0%,
-        rgba(7, 19, 31, 0.54) 100%
+        rgba(7, 19, 31, 0.08) 0%,
+        rgba(7, 19, 31, 0.24) 100%
       );
       z-index: 2;
       pointer-events: none;
@@ -258,12 +257,12 @@
       left: 0;
       right: 0;
       bottom: -1px;
-      height: 230px;
+      height: 170px;
       background: linear-gradient(
         to bottom,
         rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.18) 32%,
-        rgba(255, 255, 255, 0.68) 68%,
+        rgba(255, 255, 255, 0.22) 40%,
+        rgba(255, 255, 255, 0.72) 75%,
         #ffffff 100%
       );
       z-index: 3;
@@ -274,7 +273,7 @@
       position: relative;
       z-index: 4;
       width: min(760px, 90vw);
-      padding-bottom: 64px;
+      padding-bottom: 52px;
     }
 
     .hero h1 {
@@ -284,7 +283,7 @@
       line-height: 1.02;
       letter-spacing: -0.02em;
       margin-bottom: 18px;
-      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
     }
 
     .hero h1 em {
@@ -294,7 +293,7 @@
 
     .hero-sub {
       font-size: clamp(1rem, 1.5vw, 1.15rem);
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       max-width: 540px;
       margin: 0 auto 34px;
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
@@ -308,11 +307,11 @@
       gap: 10px;
       padding: 7px;
       border-radius: var(--radius-pill);
-      background: rgba(15, 27, 38, 0.38);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+      background: rgba(15, 27, 38, 0.32);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
     }
 
     .btn {
@@ -345,7 +344,7 @@
     }
 
     .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* ---------------- BREATHING PACER & EDITORIAL ---------------- */
@@ -750,7 +749,7 @@
       .sliders-grid { grid-template-columns: 1fr; }
 
       .yt-strip { padding: 28px 22px; }
-      .hero-bottom-fade { height: 170px; }
+      .hero-bottom-fade { height: 130px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -798,14 +797,8 @@
     <section class="hero">
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
-      <iframe
-        id="hero-yt-player"
-        class="hero-yt-cover"
-        title="Ocean Timelapse"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        aria-hidden="true"
-      ></iframe>
+      <!-- YT.Player replaces this div cleanly with the live iframe -->
+      <div id="hero-yt-player" class="hero-yt-cover" aria-hidden="true"></div>
 
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-bottom-fade" aria-hidden="true"></div>
@@ -1016,52 +1009,45 @@
     (() => {
       document.getElementById("year").textContent = new Date().getFullYear();
 
-      // YouTube Hero Player (uses standard youtube.com + IFrame API for reliable looping without playlist= quirks)
-     const ytEl = document.getElementById("hero-yt-player");
+      // YouTube Hero Player mounted via official API so onReady + looping always fire
       const isFileProtocol = window.location.protocol === "file:";
       const videoId = "fuwjKMmqtCA";
 
-      if (isFileProtocol) {
-        ytEl.style.display = "none";
-      } else {
-        const originParam = encodeURIComponent(window.location.origin);
-        ytEl.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&mute=1&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&iv_load_policy=3&origin=${originParam}`;
-
-        let revealTimer = null;
-        let loopTimer = null;
-
+      if (!isFileProtocol) {
         window.onYouTubeIframeAPIReady = () => {
           new YT.Player("hero-yt-player", {
+            videoId: videoId,
+            playerVars: {
+              autoplay: 1,
+              mute: 1,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              rel: 0,
+              playsinline: 1,
+              iv_load_policy: 3,
+              origin: window.location.origin
+            },
             events: {
               onReady: (e) => {
+                const iframe = e.target.getIframe();
+                if (iframe) {
+                  iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                  iframe.setAttribute("title", "Ocean Timelapse");
+                  iframe.classList.add("hero-yt-cover");
+                }
                 e.target.mute();
                 e.target.playVideo();
               },
               onStateChange: (e) => {
-                clearTimeout(revealTimer);
-                if (e.data === YT.PlayerState.PLAYING) {
-                  revealTimer = setTimeout(() => { ytEl.style.opacity = "1"; }, 900);
-
-                  if (!loopTimer) {
-                    loopTimer = setInterval(() => {
-                      const dur = e.target.getDuration();
-                      const cur = e.target.getCurrentTime();
-                      if (dur > 2 && cur >= dur - 0.6) {
-                        ytEl.style.opacity = "0";
-                        e.target.seekTo(0, true);
-                      }
-                    }, 250);
-                  }
-                } else if (e.data === YT.PlayerState.ENDED) {
-                  ytEl.style.opacity = "0";
+                if (e.data === YT.PlayerState.ENDED) {
                   e.target.seekTo(0, true);
                   e.target.playVideo();
-                } else {
-                  ytEl.style.opacity = "0";
                 }
               },
               onError: () => {
-                ytEl.style.display = "none";
+                const el = document.getElementById("hero-yt-player");
+                if (el) el.style.display = "none";
               }
             }
           });
