@@ -1047,7 +1047,7 @@
         ytEl.style.display = "none";
       } else {
         const originParam = encodeURIComponent(window.location.origin);
-        ytEl.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&mute=1&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&loop=1&playlist=${videoId}&origin=${originParam}`;
+        ytEl.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&autoplay=1&mute=1&controls=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&origin=${originParam}`;
 
         window.onYouTubeIframeAPIReady = () => {
           new YT.Player("hero-yt-player", {
@@ -1056,6 +1056,11 @@
               onStateChange: (e) => {
                 // Fade in once, the first time it really plays, and stay visible
                 if (e.data === YT.PlayerState.PLAYING) ytEl.classList.add("playing");
+                // Start again from the beginning when it finishes
+                if (e.data === YT.PlayerState.ENDED) {
+                  e.target.seekTo(0, true);
+                  e.target.playVideo();
+                }
               },
               onError: () => {
                 // The still image stays if the video can't play
